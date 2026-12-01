@@ -194,7 +194,7 @@ const content=[
 {text:data.matchInfo||"",style:"gold"},
 ...(data.strengths||[]).slice(1).map(x=>({text:x,style:"body",margin:[0,0,0,14]})),
 {text:(lang==="fr"?"VOS SIX INDICATEURS":lang==="es"?"TUS SEIS INDICADORES":"YOUR SIX INDICATORS"),style:"section"},
-{table:{widths:["*","auto"],body:data.categories.map((v,i)=>[{text:v,style:"body"},{text:data.scores[i]+"/100",style:"score"}])},layout:{hLineColor:"#6B562E",vLineColor:"#6B562E",paddingTop:()=>10,paddingBottom:()=>10}},
+{table:{widths:["*","auto"],body:data.categories.map((v,i)=>{const effective=i===5?100-data.scores[i]:data.scores[i];const color=effective>=70?"#3fbf83":effective>=40?"#e9aa43":"#e46165";return [{text:v,style:"body",color,bold:true},{text:data.scores[i]+"/100",style:"score",color,bold:true}];})},layout:{hLineColor:"#6B562E",vLineColor:"#6B562E",paddingTop:()=>10,paddingBottom:()=>10}},
 {text:t[3],style:"section",pageBreak:"before"},
 ...(data.priorities||[]).map((x,i)=>({stack:[{text:"0"+(i+1),style:"gold"},{text:x,style:"body"}],margin:[0,0,0,25]})),
 {text:t[4],style:"section",pageBreak:"before"},
