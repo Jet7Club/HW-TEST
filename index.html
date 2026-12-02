@@ -184,7 +184,7 @@ const content=[
 {text:"PERSONAL · CONFIDENTIAL",style:"muted",margin:[0,20,0,0]},
 {text:[data.participant?.first,data.participant?.last,data.participant?.email,data.participant?.phone].filter(Boolean).join(" · "),style:"body"},
 {text:t[1],style:"section",pageBreak:"before"},
-{columns:[{svg:data.first?.starSvg||'<svg xmlns="http://www.w3.org/2000/svg" width="360" height="310"></svg>',width:270},{stack:(data.first?.lines||[]).map(v=>({text:v,bold:true,color:Number(v.split(": ").pop().split("/")[0])<2.5?"#ef4444":Number(v.split(": ").pop().split("/")[0])<3.5?"#f59e0b":"#22c55e",margin:[0,8,0,8]})),width:"*"}]},
+{columns:[{svg:data.first?.starSvg?.replaceAll("#e9d3a2","#594923").replaceAll("#f5d17c","#795719")||'<svg xmlns="http://www.w3.org/2000/svg" width="360" height="310"></svg>',width:270},{stack:(data.first?.lines||[]).map(v=>({text:v,bold:true,color:Number(v.split(": ").pop().split("/")[0])<2.5?"#B32632":Number(v.split(": ").pop().split("/")[0])<3.5?"#A35D08":"#187446",margin:[0,8,0,8]})),width:"*"}]},
 {text:lang==="fr"?"PARTIE 1 — 6 QUESTIONS ET RÉPONSES":lang==="es"?"PARTE 1 — 6 PREGUNTAS Y RESPUESTAS":"PART 1 — 6 QUESTIONS AND ANSWERS",style:"section",pageBreak:"before"},
 ...(data.firstQuestions||[]).map((x,i)=>({stack:[{text:x.q,style:"question"},colorAnswer(x)],margin:[0,0,0,11],unbreakable:true})),
 {text:lang==="fr"?"PARTIE 2 — 25 QUESTIONS ET RÉPONSES":lang==="es"?"PARTE 2 — 25 PREGUNTAS Y RESPUESTAS":"PART 2 — 25 QUESTIONS AND ANSWERS",style:"section",pageBreak:"before"},
@@ -194,13 +194,7 @@ const content=[
 {text:data.matchInfo||"",style:"gold"},
 ...(data.strengths||[]).slice(1).map(x=>({text:x,style:"body",margin:[0,0,0,14]})),
 {text:t[3],style:"section",pageBreak:"before"},
-...(data.priorities||[]).map((x,i)=>({stack:[{text:"0"+(i+1),style:"gold"},{text:x,style:"body"}],margin:[0,0,0,25]})),
-{text:t[4],style:"section",pageBreak:"before"},
-{text:"START   750 €",style:data.recommended==="START"?"offerSelected":"offer",margin:[0,14,0,18]},
-{text:"GROW   3 000 €",style:data.recommended==="GROW"?"offerSelected":"offer",margin:[0,0,0,18]},
-{text:"PREMIUM   5 000 €",style:data.recommended==="PREMIUM"?"offerSelected":"offer",margin:[0,0,0,18]},
-{text:t[5]+" — "+data.recommended,style:"gold",margin:[0,30,0,15]},
-{text:"https://jet7club.github.io/HW/",style:"body",link:"https://jet7club.github.io/HW/"}
+...(data.priorities||[]).map((x,i)=>({stack:[{text:"0"+(i+1),style:"gold"},{text:x,style:"body"}],margin:[0,0,0,25]}))
 ];
 if(data.booking){const b=data.booking;const heading={fr:"VOTRE RENDEZ-VOUS",en:"YOUR APPOINTMENT",es:"TU CITA"}[lang];const format=v=>{if(!v)return "";const d=new Date(v);return Number.isNaN(d.getTime())?"":d.toLocaleString(lang,{dateStyle:"full",timeStyle:"short",timeZone:"UTC"})+" UTC"};content.push({text:heading,style:"section",pageBreak:"before"},...[[{fr:"Début",en:"Start",es:"Inicio"}[lang],format(b.startTime)],[{fr:"Fin",en:"End",es:"Fin"}[lang],format(b.endTime)],[{fr:"Référence",en:"Reference",es:"Referencia"}[lang],b.uid]].filter(x=>x[1]).map(x=>({text:x.join(" : "),style:"body",margin:[0,0,0,12]})));}
 return {pageSize:"A4",pageMargins:[54,60,54,60],content,defaultStyle:{font:"Roboto",color:"#24211C",fontSize:11,lineHeight:1.4},styles:{coverTitle:{fontSize:42,bold:true,color:"#795719",alignment:"center"},coverSub:{fontSize:13,color:"#594923",alignment:"center"},coverLabel:{fontSize:18,bold:true,color:"#795719",alignment:"center"},section:{fontSize:21,bold:true,color:"#795719",margin:[0,0,0,25]},question:{fontSize:11,bold:true,color:"#795719"},answer:{fontSize:11,color:"#24211C",margin:[0,4,0,0]},body:{fontSize:11,color:"#24211C",lineHeight:1.6},muted:{fontSize:9,color:"#625A4C"},profileName:{fontSize:23,bold:true,color:"#795719",margin:[0,0,0,22]},score:{bold:true,color:"#795719"},gold:{fontSize:14,bold:true,color:"#795719"},offer:{fontSize:20,bold:true,color:"#24211C",margin:[0,0,0,12]},offerSelected:{fontSize:24,bold:true,color:"#795719",margin:[0,0,0,12]}},footer:(page,count)=>({text:"HUMAN WEALTH     •     "+page+" / "+count,color:"#795719",fontSize:9,alignment:"center",margin:[0,15,0,0]})};
